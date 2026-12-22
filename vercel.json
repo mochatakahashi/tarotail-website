@@ -1,0 +1,44 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/legal/privacy",
+      "destination": "/privacy/",
+      "permanent": false
+    },
+    {
+      "source": "/legal/terms",
+      "destination": "/terms/",
+      "permanent": false
+    },
+    {
+      "source": "/legal/support",
+      "destination": "/support/",
+      "permanent": false
+    },
+    {
+      "source": "/legal/delete-account",
+      "destination": "/delete-account/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
