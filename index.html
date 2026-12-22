@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <script type="module" src="/assets/magic.js"></script>
   <script type="module" src="/assets/draw.js"></script>
-  <script type="module" src="/assets/blink.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
   </header>
   <main id="main">
     <div class="hero">
-      <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="sky" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
       <div class="wrap">
         <div>
           <h1>Your cards. <em>Your tale.</em></h1>
@@ -42,15 +42,20 @@
           <div class="cta"><a class="btn" href="#draw">Draw a card</a><p class="soon">Coming soon to <span>Google Play <b aria-hidden="true">✦</b><i class="sr"> and the </i> App Store</span></p></div>
         </div>
       </div>
-      <div class="taro">
-        <img src="/assets/img/taro-face.webp" width="900" height="1103" fetchpriority="high" alt="Taro, a violet cat spirit with four glowing eyes and starry fur">
-        <img class="lid half" src="/assets/img/taro-half.webp" width="540" height="280" alt="">
-        <img class="lid shut" src="/assets/img/taro-shut.webp" width="540" height="280" alt="">
-      </div>
+      <button class="taro" type="button" aria-label="Pet Taro the cat">
+        <span class="cat">
+          <img src="/assets/img/taro-face.webp" width="900" height="1103" fetchpriority="high" alt="">
+          <img class="lid half" src="/assets/img/taro-half.webp" width="540" height="280" alt="">
+          <img class="lid shut" src="/assets/img/taro-shut.webp" width="540" height="280" alt="">
+          <img class="lid happy" src="/assets/img/taro-happy.webp" width="540" height="420" alt="">
+        </span>
+        <span class="meow" aria-hidden="true">meow</span>
+      </button>
       <img class="tail" src="/assets/img/taro-tail.webp" width="2800" height="315" alt="">
     </div>
 
     <section class="draw" id="draw">
+      <div class="sky" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
       <div class="wrap">
         <h2>Every draw becomes a story</h2>
         <p class="intro">Choose the card that calls you. It will leave you with a question to sit with.</p>
@@ -81,7 +86,7 @@
     </section>
 
     <section class="meet">
-      <div class="sky" aria-hidden="true"><i></i><i></i></div>
+      <div class="sky" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
       <div class="wrap">
         <img src="/assets/img/taro-full.webp" width="900" height="1081" loading="lazy" alt="Taro sitting, with butterfly-like wings and a curling, starlit tail">
         <div>
@@ -97,6 +102,7 @@
     </section>
 
     <section class="promise">
+      <div class="sky" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
       <div class="wrap">
         <h2>Your readings stay yours</h2>
         <p>Tarotail has no ads and no trackers, and we don’t sell your personal information. You can delete your account and everything saved in it from Settings.</p>

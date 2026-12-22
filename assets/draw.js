@@ -1,3 +1,5 @@
+import { burst } from './magic.js';
+
 // The "draw a card" sampler. Card names, keywords and questions come from the app's own deck data.
 // Nothing is saved or sent anywhere.
 const DECK = [
@@ -47,6 +49,7 @@ async function pick(button) {
   button.querySelector('.front').replaceChildren(art);
   button.classList.add('picked');
   deck.classList.add('done');
+  setTimeout(burst, 350, button);
 
   const again = line('button', 'btn quiet', 'Draw again');
   again.type = 'button';
