@@ -50,6 +50,9 @@ a:hover{color:var(--gold-light)}
 .soon b{color:var(--gold);font:400 .8rem var(--sans);margin:0 .35rem;vertical-align:.15em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .taro{position:absolute;z-index:1;width:clamp(19rem,36vw,30rem);right:max(3vw,50vw - 36rem);bottom:5.5rem}
+/* Eyelids sit over the eyes in taro-face.webp (540 x 280 at 180, 390 of 900 x 1103) */
+.lid{position:absolute;left:20%;top:35.358%;width:60%;opacity:0}
+.taro.is-half .half,.taro.is-shut .shut{opacity:1}
 .tail{position:absolute;z-index:1;width:max(112vw,84rem);max-width:none;right:-1vw;bottom:1rem}
 
 /* Night sky: still stars, a twinkling layer, and shooting stars */

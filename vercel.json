@@ -7,7 +7,17 @@
       "permanent": false
     },
     {
+      "source": "/legal/privacy/",
+      "destination": "/privacy/",
+      "permanent": false
+    },
+    {
       "source": "/legal/terms",
+      "destination": "/terms/",
+      "permanent": false
+    },
+    {
+      "source": "/legal/terms/",
       "destination": "/terms/",
       "permanent": false
     },
@@ -17,7 +27,17 @@
       "permanent": false
     },
     {
+      "source": "/legal/support/",
+      "destination": "/support/",
+      "permanent": false
+    },
+    {
       "source": "/legal/delete-account",
+      "destination": "/delete-account/",
+      "permanent": false
+    },
+    {
+      "source": "/legal/delete-account/",
       "destination": "/delete-account/",
       "permanent": false
     }

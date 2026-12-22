@@ -19,6 +19,7 @@
   <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <script type="module" src="/assets/draw.js"></script>
+  <script type="module" src="/assets/blink.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +42,11 @@
           <div class="cta"><a class="btn" href="#draw">Draw a card</a><p class="soon">Coming soon to <span>Google Play <b aria-hidden="true">✦</b><i class="sr"> and the </i> App Store</span></p></div>
         </div>
       </div>
-      <img class="taro" src="/assets/img/taro-face.webp" width="900" height="1103" fetchpriority="high" alt="Taro, a violet cat spirit with four glowing eyes and starry fur">
+      <div class="taro">
+        <img src="/assets/img/taro-face.webp" width="900" height="1103" fetchpriority="high" alt="Taro, a violet cat spirit with four glowing eyes and starry fur">
+        <img class="lid half" src="/assets/img/taro-half.webp" width="540" height="280" alt="">
+        <img class="lid shut" src="/assets/img/taro-shut.webp" width="540" height="280" alt="">
+      </div>
       <img class="tail" src="/assets/img/taro-tail.webp" width="2800" height="315" alt="">
     </div>
 
