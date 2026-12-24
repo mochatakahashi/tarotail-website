@@ -219,6 +219,7 @@ th{color:var(--cream)}
 .panel .btn{margin-top:1.3rem}
 .write div>label{display:block;margin:1.1rem 0 .4rem;font-weight:700}.write div>label>span{font-weight:400;color:var(--muted)}
 .write .about{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0;padding:0;border:0}
+.write .phones{grid-template-columns:repeat(3,1fr);margin-top:1.1rem}
 .write .about legend{margin-bottom:.6rem;padding:0;font-weight:700}
 .write .about label{position:relative;cursor:var(--tap,pointer)}
 .write .about input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
@@ -226,12 +227,22 @@ th{color:var(--cream)}
 .write .about label:hover span{border-color:var(--gold)}
 .write .about :checked+span{border-color:var(--gold);background:var(--gold);color:var(--night);font-weight:700}
 .write .about :focus-visible+span{outline:2px solid var(--gold-light);outline-offset:3px}
-.write :is(div>input,select,textarea){width:100%;padding:.75rem .9rem;border:1px solid #6e5ba8;border-radius:12px;background:#120d2c;color:var(--cream);font:inherit}
+.write :is(div>input,textarea){width:100%;padding:.75rem .9rem;border:1px solid #6e5ba8;border-radius:12px;background:#120d2c;color:var(--cream);font:inherit}
 .write textarea{display:block;min-height:9rem;resize:vertical}
-.write :is(div>input,select,textarea):focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.write :is(div>input,textarea):focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
 .write [aria-invalid=true]{border-color:#ffb4b4}
 .write :is(.hint,.status){color:#ffb4b4;font-size:1rem}.write :is(.hint,.status):not(:empty){margin-top:.4rem}
 .write .btn{width:100%}.write .btn[aria-disabled=true]{filter:saturate(.4) brightness(.85)}
+.write .pick{position:relative}
+.write .pick input{position:absolute;inset:0;height:100%;padding:0;opacity:0;cursor:var(--tap,pointer)}
+.write .pick span{display:grid;place-items:center;min-height:3rem;border:1px dashed #8f7cc9;border-radius:12px;background:#120d2c;color:var(--cream)}
+.write .pick:hover span{border-color:var(--gold)}
+.write .pick :focus-visible+span{outline:2px solid var(--gold-light);outline-offset:3px}
+.write .shown:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem}
+.write .shown canvas{max-width:5rem;max-height:6rem;border:1px solid #6e5ba8;border-radius:8px}
+.write .shown p{overflow:hidden;font-size:1rem;text-overflow:ellipsis;white-space:nowrap}
+.write .shown button{min-height:2.75rem;padding:0 .3rem;border:0;background:none;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:var(--tap,pointer)}
+.write .tip{margin-top:.4rem;color:var(--muted);font-size:1rem}
 .write ::placeholder{color:var(--muted);opacity:1}
 .write .trap{position:absolute;left:-200vw}
 .write .usage{margin-top:.9rem;color:var(--muted);font-size:1rem}

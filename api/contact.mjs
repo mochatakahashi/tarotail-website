@@ -10,6 +10,7 @@ const TO = 'tarotail.td@gmail.com';
 const FROM = 'Tarotail website <onboarding@resend.dev>';
 const MOST = 5; // messages one visitor can send in WINDOW
 const WINDOW = 10 * 60 * 1000;
+const MOST_PICTURE = 3e6; // characters of base64, about 2 MB. Vercel takes requests up to 4.5 MB.
 const seen = new Map();
 // The words in front of each subject, so the team can sort its inbox by them.
 const TOPICS = { launch: 'Release news', bug: 'Bug report', feedback: 'Feedback', question: 'Question' };
@@ -27,6 +28,11 @@ function tooMany(visitor, now) {
   return false;
 }
 
+/** The form sends pictures as JPEG in base64, and nothing else is passed on. */
+function isJpeg(picture) {
+  return typeof picture === 'string' && picture.length <= MOST_PICTURE && /^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(picture);
+}
+
 function fromThisSite(request) {
   try {
     return new URL(request.headers.get('origin')).host === (request.headers.get('x-forwarded-host') || request.headers.get('host'));
@@ -42,7 +48,7 @@ export async function POST(request) {
   let body;
   try {
     const text = await request.text();
-    if (text.length > 20000) return answer(413, 'long');
+    if (text.length > MOST_PICTURE + 20000) return answer(413, 'long');
     body = JSON.parse(text);
   } catch {
     return answer(400, 'format');
@@ -64,6 +70,9 @@ export async function POST(request) {
   if (!launch && (message.length < 10 || message.length > 3000)) return answer(400, 'message');
   if (launch && !STORES.includes(body.store)) return answer(400, 'store');
 
+  const picture = topic === 'bug' && body.picture ? body.picture : '';
+  if (picture && !isJpeg(picture)) return answer(400, 'picture');
+
   const visitor = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
   if (tooMany(visitor, Date.now())) return answer(429, 'many');
 
@@ -81,6 +90,7 @@ export async function POST(request) {
     text: launch
       ? `${email} would like one email when Tarotail is released.\nPhone: ${body.store}\n\n--\nSent with the form on the Tarotail website.`
       : `${message}\n\n--\n${device ? `Phone: ${device}\n` : ''}From: ${name} <${email}>\nSent with the form on the Tarotail website. Reply to this email to answer them.`,
+    ...(picture && { attachments: [{ filename: 'screenshot.jpg', content: picture }] }),
   });
   try {
     const sent = await fetch('https://api.resend.com/emails', {

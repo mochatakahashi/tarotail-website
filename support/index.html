@@ -83,8 +83,12 @@
               <p class="hint" id="email-hint"></p>
             </div>
             <div data-for="launch">
-              <label for="store">Your phone</label>
-              <select id="store" name="store"><option>Android</option><option>iPhone</option><option>Both</option></select>
+              <fieldset class="about phones">
+                <legend>Your phone</legend>
+                <label><input type="radio" name="store" value="Android" checked><span>Android</span></label>
+                <label><input type="radio" name="store" value="iPhone"><span>iPhone</span></label>
+                <label><input type="radio" name="store" value="Both"><span>Both</span></label>
+              </fieldset>
             </div>
             <div data-for="bug" hidden>
               <label for="device">Your phone <span>(optional)</span></label>
@@ -94,6 +98,13 @@
               <label for="message">Your message</label>
               <textarea id="message" name="message" rows="6" maxlength="3000" required disabled aria-describedby="message-hint"></textarea>
               <p class="hint" id="message-hint"></p>
+            </div>
+            <div data-for="bug" hidden>
+              <label for="picture">Screenshot <span>(optional)</span></label>
+              <div class="pick"><input id="picture" type="file" accept="image/jpeg,image/png,image/webp" disabled aria-describedby="picture-tip picture-hint"><span>Add a picture</span></div>
+              <div class="shown" hidden><canvas role="img"></canvas><p></p><button type="button">Remove</button></div>
+              <p class="tip" id="picture-tip">Please hide anything private first.</p>
+              <p class="hint" id="picture-hint" role="status"></p>
             </div>
             <div class="trap" aria-hidden="true"><label for="nickname">Leave this empty</label><input id="nickname" name="nickname" type="text" tabindex="-1" autocomplete="off"></div>
             <button class="btn" type="submit">Keep me updated</button>
