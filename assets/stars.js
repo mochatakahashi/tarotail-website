@@ -25,7 +25,7 @@ const EYES = [[-0.42, 0.22, 1.25], [0.42, 0.22, 1.25], [-0.2, -0.12, 0.75], [0.2
 /** The stars, in the order they are joined: [x, y, size]. */
 function home(w) {
   const narrow = w <= 820;
-  const edge = narrow ? 10 : Math.max(48, (w - 1160) / 2 - 30);
+  const edge = Math.max(48, (w - 1160) / 2 - 30);
   const [L, R] = [edge, w - edge];
   const deck = one('.deck');
   const phones = all('.phone');
@@ -37,13 +37,21 @@ function home(w) {
   const points = [];
 
   if (narrow) {
-    points.push([w * 0.78, start + 14, 1], [R, one('.draw h2').top - 6, 0.8], [R, deck.top + 10, 1.1], [L, deck.bottom - 10, 1]);
+    // Big diagonals behind the pictures of the app, coming out beside the words, never along the edge of the screen.
+    const left = phones[0].left / 2;
+    const right = (phones[0].right + w) / 2;
+    const side = Math.max(right, w * 0.93);
+    const cards = all('.card');
+    const answer = one('.result');
+    const heading = one('.draw h2');
+    points.push([w * 0.74, start + 14, 1], [side, heading.y, 0.9], [cards[2].right - 14, deck.top + deck.high * 0.3, 0.7], [w * 0.09, deck.bottom + 26, 1.1]);
+    // Once a card is turned over its words sit under the cards, so the line goes round them.
+    if (answer.high > 40) points.push([w * 0.065, answer.bottom + 8, 0.8]);
     phones.forEach((phone, i) => {
-      const [from, to] = i % 2 ? [R, L] : [L, R];
-      const near = (x) => (x === L ? phone.left / 2 : (phone.right + w) / 2);
-      points.push([from, words[i].top - 14, 0.9], [from, words[i].bottom + 14, 0.8], [near(from), phone.top + phone.high * 0.24, 1.1], [near(to), phone.top + phone.high * 0.58, 1.2]);
+      points.push([right + 3, words[i].top - 10, 0.9], [right - 14, words[i].bottom + 14, 0.8], [left, phone.top + phone.high * 0.5, 1.1]);
     });
-    points.push([R, art.top + art.high * 0.3, 1], [L, art.bottom - 20, 1.1], [L, say.bottom + 16, 0.9]);
+    const last = phones[phones.length - 1];
+    points.push([side - 8, (last.bottom + art.top) / 2, 1.1], [Math.max(24, art.left - 24), art.bottom - art.high * 0.2, 0.9], [side, say.top - 6, 0.9], [side - 8, say.bottom + 12, 0.8]);
   } else {
     points.push([w * 0.8, start + 34, 1], [Math.min(R, deck.right + w * 0.16), deck.top - 40, 1.2], [deck.right + w * 0.05, deck.y - deck.high * 0.2, 0.8], [deck.left - w * 0.05, deck.y + deck.high * 0.14, 1], [deck.left - w * 0.13, deck.bottom + 20, 1.2], [w * 0.42, phones[0].top - 70, 0.8]);
     phones.forEach((phone, i) => {
@@ -152,9 +160,11 @@ function star(parent, [x, y, size]) {
 function build() {
   const w = main.clientWidth;
   const plan = main.querySelector('.deck') ? home(w) : team(w);
+  // On a tablet the line stays a little way in from the side.
+  const keep = w > 820 && w < 1024 ? 36 : 10;
   // Near the side of the page a star is smaller, so none is cut off.
   points = plan.points.map(([wide, y, size]) => {
-    const x = clamp(wide, 10, w - 10);
+    const x = clamp(wide, keep, w - keep);
     return [x, y, Math.min(size, (Math.min(x, w - x) - 2) / 14)];
   });
   pace();

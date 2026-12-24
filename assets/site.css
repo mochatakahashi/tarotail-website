@@ -316,6 +316,9 @@ button.tile:hover .portrait::after,button.tile:focus-visible .portrait::after{tr
   .row,.meet .wrap{grid-template-columns:1fr}
   .row .phone,.row:nth-of-type(even) .phone{order:2}
   .meet img{width:min(21rem,82vw);margin-inline:auto}
+  /* Room beside the words for the line of stars */
+  .draw .intro{max-width:min(22rem,100% - 4rem);text-wrap:balance}.result{max-width:min(36rem,100% - 4.5rem)}
+  .meet .about{max-width:min(30rem,100% - 3rem)}.row h2{max-width:22rem}.row p,.meet .about{text-wrap:balance}
   .cols,.help,.ways{grid-template-columns:minmax(0,1fr)}
   .cols{gap:2rem;padding-top:1.6rem}
   .toc{position:static;max-height:none;border-block:1px solid #2a1f5c}
@@ -325,12 +328,14 @@ button.tile:hover .portrait::after,button.tile:focus-visible .portrait::after{tr
   .foot{display:grid}
   .crew .wrap{padding-bottom:18rem}.crew .taro{width:11.5rem;right:50%;bottom:2rem}
 }
+@media (max-width:600px){.draw h2{max-width:20rem;margin-inline:auto}}
 @media (max-width:480px){
   .team{gap:2.2rem 1.2rem}.team li{width:calc(50% - .6rem)}
   .portrait{padding:.55rem}.portrait::before{inset:.55rem}.tile .name{font-size:1.06rem}.tile .role{font-size:.9rem}
   .bio:popover-open{grid-template-columns:minmax(0,1fr);gap:1.1rem}.bio img{width:7rem;grid-area:1/1}.bio h2{padding:0}.close{position:sticky;top:0;right:auto;grid-area:1/1;justify-self:end;z-index:1}
   .brand span{font-size:1.2rem}
-  .sum div{grid-template-columns:5.8rem 1fr}.sum dt{font-size:1.9rem}
+  .sum div{grid-template-columns:5rem 1fr}.sum dt{font-size:1.9rem}
+  .row p{max-width:calc(100% - 3rem)}
 }
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
