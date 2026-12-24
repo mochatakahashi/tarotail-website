@@ -271,8 +271,9 @@ th{color:var(--cream)}
 .portrait img{width:100%;border-radius:12px;box-shadow:0 0 0 1px rgb(245 220 168/.75)}
 .portrait::before{content:"";position:absolute;inset:.8rem;z-index:1;border-radius:12px;background:linear-gradient(transparent 80%,rgb(43 20 94/.28))}
 .portrait::after{content:"";position:absolute;z-index:2;inset:-20% -60%;background:linear-gradient(115deg,transparent 42%,rgb(255 240 207/.38) 50%,transparent 58%);transform:translateX(-70%)}
-.team li>.tile:hover .portrait,.team li>.tile:focus-visible .portrait{transform:translateY(-10px);box-shadow:0 1.5rem 2.8rem rgb(5 3 18/.6),0 0 3.4rem rgb(236 198 131/.45)}
-.tile:hover .portrait::after,.tile:focus-visible .portrait::after{transform:translateX(70%);transition:transform .9s ease-out}
+div.tile{cursor:inherit}
+.team li>button.tile:hover .portrait,.team li>button.tile:focus-visible .portrait{transform:translateY(-10px);box-shadow:0 1.5rem 2.8rem rgb(5 3 18/.6),0 0 3.4rem rgb(236 198 131/.45)}
+button.tile:hover .portrait::after,button.tile:focus-visible .portrait::after{transform:translateX(70%);transition:transform .9s ease-out}
 .tile .name{display:block;font:400 1.3rem/1.3 var(--serif);color:var(--cream);margin-top:1.2rem}
 .role{color:var(--gold);font-weight:600}
 .tile .role{display:block;margin-top:.4rem;font-size:.96rem;text-wrap:balance}
