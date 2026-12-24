@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/ready.js"></script>
   <script type="module" src="/assets/magic.js"></script>
+  <script type="module" src="/assets/contact.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -62,10 +63,46 @@
       </section>
       <aside>
         <div class="panel">
-          <h2>Email us</h2>
-          <p>A person on the team will reply. It helps to include your phone model, its software version, and what you were doing when the problem happened.</p>
-          <a class="btn" href="mailto:tarotail.td@gmail.com?subject=Tarotail%20support">Write to us</a>
-          <p class="addr">tarotail.td@gmail.com</p>
+          <h2>Write to us</h2>
+          <form class="write" novalidate>
+            <fieldset class="about">
+              <legend>What is it about?</legend>
+              <label><input type="radio" name="topic" value="launch" checked><span>Tell me when it’s out</span></label>
+              <label><input type="radio" name="topic" value="bug"><span>Report a bug</span></label>
+              <label><input type="radio" name="topic" value="feedback"><span>Give feedback</span></label>
+              <label><input type="radio" name="topic" value="question"><span>Ask something</span></label>
+            </fieldset>
+            <div data-for="bug feedback question" hidden>
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required disabled aria-describedby="name-hint">
+              <p class="hint" id="name-hint"></p>
+            </div>
+            <div>
+              <label for="email">Your email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint">
+              <p class="hint" id="email-hint"></p>
+            </div>
+            <div data-for="launch">
+              <label for="store">Your phone</label>
+              <select id="store" name="store"><option>Android</option><option>iPhone</option><option>Both</option></select>
+            </div>
+            <div data-for="bug" hidden>
+              <label for="device">Your phone <span>(optional)</span></label>
+              <input id="device" name="device" type="text" autocomplete="off" maxlength="120" placeholder="Model and software version" disabled>
+            </div>
+            <div data-for="bug feedback question" hidden>
+              <label for="message">Your message</label>
+              <textarea id="message" name="message" rows="6" maxlength="3000" required disabled aria-describedby="message-hint"></textarea>
+              <p class="hint" id="message-hint"></p>
+            </div>
+            <div class="trap" aria-hidden="true"><label for="nickname">Leave this empty</label><input id="nickname" name="nickname" type="text" tabindex="-1" autocomplete="off"></div>
+            <button class="btn" type="submit">Keep me updated</button>
+            <p class="status" role="status"></p>
+            <noscript><p>The form needs JavaScript. Please email us instead.</p></noscript>
+            <p class="usage"><span class="why">We will email you once, when Tarotail is released.</span> See our <a href="/privacy/#site">Privacy Policy</a>.</p>
+          </form>
+          <div class="sent" tabindex="-1" hidden><p><strong></strong></p><p></p></div>
+          <p class="addr">Prefer email? <a href="mailto:tarotail.td@gmail.com?subject=Tarotail%20support">tarotail.td@gmail.com</a></p>
         </div>
         <div class="care">
           <h2>If you’re going through a hard time</h2>
