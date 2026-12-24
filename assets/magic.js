@@ -1,4 +1,5 @@
-// Shooting stars, sparkles, and Taro, who blinks and meows as in the app.
+// Shooting stars, sparkles, cursor and click effects, and Taro, who blinks and meows as in the app.
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const between = (low, high) => low + Math.random() * (high - low);
@@ -75,6 +76,45 @@ for (const sky of document.querySelectorAll('.sky')) {
     }
   })();
 }
+
+// Stardust follows the mouse, except on the long pages people come to read.
+let lastX = 0;
+let lastY = 0;
+if (!document.querySelector('.toc')) {
+  addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || calm.matches) return;
+    if (Math.hypot(event.pageX - lastX, event.pageY - lastY) < 24 || layer.childElementCount > 60) return;
+    lastX = event.pageX;
+    lastY = event.pageY;
+    sparkle(layer, lastX + between(-5, 5), lastY + between(4, 14), between(-12, 12), between(14, 34), { size: between(6, 13), life: between(600, 1000) });
+  }, { passive: true });
+}
+
+// A click or tap leaves Taro's paw print. Taro has a reaction of his own.
+addEventListener('click', (event) => {
+  if (calm.matches || !event.detail || event.target.closest('.taro') || !getSelection().isCollapsed) return;
+  // Up and left of a mouse click, so the wand doesn't cover it.
+  const shift = event.pointerType === 'mouse' ? 12 : 0;
+  const x = event.pageX - shift;
+  const y = event.pageY - shift;
+  const turn = between(-24, 24);
+  const paw = document.createElement('span');
+  paw.className = 'paw';
+  paw.style.left = `${x}px`;
+  paw.style.top = `${y}px`;
+  layer.append(paw);
+  paw.animate([
+    { opacity: 0, transform: `translate(-50%,-50%) rotate(${turn}deg) scale(1.5)` },
+    { opacity: 1, transform: `translate(-50%,-50%) rotate(${turn}deg) scale(1)`, offset: 0.18 },
+    { opacity: 1, transform: `translate(-50%,-50%) rotate(${turn}deg) scale(1)`, offset: 0.5 },
+    { opacity: 0, transform: `translate(-50%,-80%) rotate(${turn}deg) scale(.9)` },
+  ], { duration: 900, easing: 'ease-out', fill: 'both' }).finished.then(() => paw.remove());
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2 + between(-0.25, 0.25);
+    const reach = between(26, 46);
+    sparkle(layer, x + Math.cos(angle) * 16, y + Math.sin(angle) * 16, Math.cos(angle) * reach, Math.sin(angle) * reach, { size: between(7, 14), life: between(550, 850) });
+  }
+});
 
 const taro = document.querySelector('.taro');
 

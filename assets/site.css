@@ -33,14 +33,21 @@ a:hover{color:var(--gold-light)}
 .top nav a{color:var(--body);text-decoration:none;font-weight:600;font-size:1rem;padding:.6rem 0}
 .top nav a:hover,.top nav a[aria-current]{color:var(--gold)}
 
+/* Star wand cursor for mouse users; the star's top left tip is the point that clicks */
+@media (hover:hover) and (pointer:fine){
+  :root{--tap:image-set(url(/assets/img/wand-lit.png) 1x,url(/assets/img/wand-lit@2x.png) 2x) 5 6,pointer}
+  html{cursor:image-set(url(/assets/img/wand.png) 1x,url(/assets/img/wand@2x.png) 2x) 5 6,auto}
+  a,button,summary{cursor:var(--tap)}
+}
+
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.7rem 1.7rem;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));color:var(--night);font:700 1.0625rem var(--sans);text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.7rem 1.7rem;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));color:var(--night);font:700 1.0625rem var(--sans);text-decoration:none;cursor:var(--tap,pointer)}
 .btn:hover{color:var(--night);filter:brightness(1.07)}
 .btn.quiet{background:#221552;color:var(--cream);box-shadow:inset 0 0 0 1px #6e5ba8}
 
 /* Hero: Taro rests on her tail, the pose used on the launch posters */
-.hero{position:relative;overflow:hidden;background:radial-gradient(60rem 38rem at 74% 48%,#4a2a8c 0,#2b1a5e 38%,transparent 72%)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:min(46rem,100svh - 4.25rem);padding-block:3rem 11rem;position:relative;z-index:2}
+.hero{position:relative;overflow:clip visible;background:radial-gradient(60rem 38rem at 74% 48%,#4a2a8c 0,#2b1a5e 38%,transparent 72%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:min(46rem,100svh - 4.25rem);padding-block:3rem 9rem;position:relative;z-index:2}
 .hero h1{font-size:clamp(3.1rem,7.4vw,6rem);letter-spacing:-.02em;line-height:1.02}
 .hero h1 em{color:var(--gold);display:block}
 .hero .lead{font-size:clamp(1.12rem,1.6vw,1.3rem);max-width:30ch;margin:1.5rem 0 2rem}
@@ -49,16 +56,29 @@ a:hover{color:var(--gold-light)}
 .soon span{display:block;font:400 1.18rem/1.4 var(--serif);color:var(--cream);white-space:nowrap}
 .soon b{color:var(--gold);font:400 .8rem var(--sans);margin:0 .35rem;vertical-align:.15em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.taro{position:absolute;z-index:1;width:clamp(19rem,36vw,30rem);right:max(3vw,50vw - 36rem);bottom:5.5rem}
+.taro{position:absolute;z-index:1;transform:translate(var(--mid,0));width:clamp(17rem,min(36vw,60svh),30rem);right:max(4vw,50vw - 35rem);bottom:4.4rem}
 /* Eyelids sit over the eyes in taro-face.webp (540 x 280 at 180, 390 of 900 x 1103) */
 .lid{position:absolute;left:20%;top:35.358%;width:60%;opacity:0}
 .taro.is-half .half,.taro.is-shut .shut,.taro.is-happy .happy{opacity:1}
 .taro.is-happy .half,.taro.is-happy .shut{opacity:0}
-.taro{padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.taro{padding:0;border:0;background:none;color:inherit;cursor:var(--tap,pointer);-webkit-tap-highlight-color:transparent}
 .cat{display:block;position:relative;transform-origin:50% 100%}
 .meow{position:absolute;right:4%;top:14%;padding:.2rem 1rem;border:1px solid rgb(236 198 131/.6);border-radius:16px;background:rgb(14 10 36/.94);color:var(--gold-light);font:italic 400 1.35rem/1.5 var(--serif);opacity:0;pointer-events:none}
 .hero .wrap{pointer-events:none}.hero .wrap>*{pointer-events:auto}
-.tail{position:absolute;z-index:1;width:max(112vw,84rem);max-width:none;right:-1vw;bottom:1rem}
+/* Her tail lies still. --t is how thick it is, and --at is how far the middle of Taro is from the right. */
+.hero,.band{--t:clamp(2rem,4.3vw,4.25rem);--at:calc(max(4vw,50vw - 35rem) + clamp(17rem,min(36vw,60svh),30rem)/2);--foot:4.4rem}
+.band{--at:max(24vw,50vw - 20rem);--foot:3.6rem}
+.crew{--at:calc(max(5vw,50vw - 33rem) + clamp(15rem,23vw,19rem)/2);--foot:clamp(1.4rem,3vw,3.4rem)}
+.tail{position:absolute;z-index:1;width:calc(33.53*var(--t));max-width:none;right:max(.6rem,var(--at) - 5.03*var(--t));bottom:calc(var(--foot) - 1.66*var(--t));pointer-events:none}
+/* The constellation that stars.js joins up, above the backgrounds and behind the words and pictures */
+main{position:relative;overflow:clip visible}main .wrap{position:relative;z-index:2}
+.trail{position:absolute;z-index:1;left:0;top:0;pointer-events:none;overflow:visible}
+.trail line{stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;opacity:.72}
+.trail circle{fill:var(--gold-light);opacity:.45}
+.trail path{fill:var(--gold-light);transform:scale(0) rotate(-90deg);transition:transform .6s cubic-bezier(.3,1.9,.5,1)}
+.trail .lit path{transform:none}.trail .lit circle{opacity:0}
+.trail .eye path{fill:#fff}.trail .eye circle{opacity:0}
+.shape{width:clamp(8.5rem,13vw,11.5rem);aspect-ratio:1;margin:0 auto 2.6rem}
 
 /* Night sky: still stars, a twinkling layer, and shooting stars */
 .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -70,6 +90,7 @@ a:hover{color:var(--gold-light)}
 .shoot.gold{background:linear-gradient(90deg,transparent,rgb(236 198 131/.65) 55%,#fff)}
 .spark,.sky b{position:absolute;width:12px;height:12px;background:var(--gold-light);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 .spark{pointer-events:none}
+.paw{position:absolute;width:30px;height:30px;background:var(--gold-light);-webkit-mask:url(/assets/img/paw.svg) center/contain no-repeat;mask:url(/assets/img/paw.svg) center/contain no-repeat;pointer-events:none}
 .sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:9}
 body{position:relative}
 .sky b{width:20px;height:20px;opacity:.8}
@@ -78,15 +99,19 @@ body{position:relative}
 .sky b:nth-child(3){left:53%;top:63%;background:#e3b5f0}
 .sky b:nth-child(4){left:3%;top:88%;width:15px;height:15px}
 
+/* Soft purple clouds behind every page, and still stars where there is little to read */
+main{background:radial-gradient(44rem 30rem at 4% 28rem,rgb(84 48 156/.42),transparent 72%),radial-gradient(48rem 32rem at 98% 66rem,rgb(118 54 140/.34),transparent 72%);background-size:100% 88rem}
+main:not(:has(.toc)){background-image:radial-gradient(1px 1px at 40px 70px,#d6c4f3,transparent),radial-gradient(1.5px 1.5px at 310px 190px,rgb(255 255 255/.8),transparent),radial-gradient(1.5px 1.5px at 190px 390px,rgb(245 220 168/.8),transparent),radial-gradient(44rem 30rem at 4% 28rem,rgb(84 48 156/.42),transparent 72%),radial-gradient(48rem 32rem at 98% 66rem,rgb(118 54 140/.34),transparent 72%);background-size:460px 470px,460px 470px,460px 470px,100% 88rem,100% 88rem}
+
 section{padding-block:clamp(4rem,9vw,7.5rem)}
 section h2{font-size:clamp(2.1rem,4.4vw,3.4rem);letter-spacing:-.01em}
 
 /* Draw a card */
 .draw,.promise{position:relative}.draw .wrap,.promise .wrap{position:relative}
-.draw{background:var(--deep);text-align:center}
+.draw{background:linear-gradient(transparent,var(--deep) 18% 82%,transparent);text-align:center}
 .draw .intro{max-width:44rem;margin:1rem auto 2.5rem}
 .deck{display:flex;justify-content:center;gap:clamp(.7rem,3vw,2rem);perspective:1200px}
-.card{position:relative;width:clamp(6.2rem,25vw,12.5rem);aspect-ratio:7/12;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;transition:transform .35s ease,opacity .35s ease}
+.card{position:relative;width:clamp(6.2rem,25vw,12.5rem);aspect-ratio:7/12;padding:0;border:0;background:none;cursor:var(--tap,pointer);border-radius:14px;transition:transform .35s ease,filter .35s ease}
 .card:nth-child(1){transform:rotate(-4deg)}.card:nth-child(3){transform:rotate(4deg)}
 .card:hover:not(:disabled){transform:translateY(-10px)}
 .card:disabled{cursor:default}
@@ -98,7 +123,7 @@ section h2{font-size:clamp(2.1rem,4.4vw,3.4rem);letter-spacing:-.01em}
 .front{transform:rotateY(180deg);background:var(--cream);border:2px solid var(--gold)}
 .front img{width:100%;height:100%;object-fit:fill}
 .picked{z-index:2}.picked .flip{transform:rotateY(180deg)}
-.deck.done .card:not(.picked){opacity:.3}
+.deck.done .card:not(.picked){filter:brightness(.42) saturate(.8)}
 .result{margin:2rem auto 0;max-width:36rem}
 .result h3{font-size:1.9rem}
 .result .words{color:var(--gold);font-weight:600;margin:.4rem 0 .9rem}
@@ -109,11 +134,13 @@ section h2{font-size:clamp(2.1rem,4.4vw,3.4rem);letter-spacing:-.01em}
 .row+.row{margin-top:clamp(4rem,9vw,7rem)}
 .row:nth-of-type(even) .phone{order:-1}
 .row p{max-width:36ch;margin-top:1.1rem;font-size:1.15rem}
-.phone{justify-self:center;width:min(19rem,78vw);border-radius:2.4rem;padding:.55rem;background:#07051a;box-shadow:0 0 0 1px #4a3590,0 1.8rem 5rem rgb(90 52 159/.5)}
+.row{isolation:isolate}
+.phone::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(33rem,96vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid rgb(236 198 131/.45);outline:1px dashed rgb(236 198 131/.3);outline-offset:-1.5rem;background:radial-gradient(circle,rgb(122 74 204/.5),transparent 68%)}
+.phone{position:relative;justify-self:center;width:min(19rem,78vw);border-radius:2.4rem;padding:.55rem;background:#07051a;box-shadow:0 0 0 1px #4a3590,0 1.8rem 5rem rgb(90 52 159/.5)}
 .phone img{border-radius:1.95rem;width:100%}
 
 /* Meet Taro */
-.meet{position:relative;background:linear-gradient(180deg,var(--night),#24165a 50%,var(--night))}
+.meet{position:relative;background:linear-gradient(180deg,transparent,rgb(43 26 104/.75) 50%,transparent)}
 .meet .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .meet .about{margin-top:1.1rem;font-size:1.15rem;max-width:36rem}
 .sum{margin:2rem 0 0;display:grid;gap:1.1rem}
@@ -140,17 +167,16 @@ footer li a:hover{color:var(--gold)}
 .fine p:first-child{max-width:40rem}
 
 /* Title band on the legal and help pages */
-.band{position:relative;overflow:hidden;background:radial-gradient(48rem 26rem at 82% 30%,#4a2a8c 0,#2b1a5e 42%,transparent 75%),var(--night)}
-.band .wrap{position:relative;z-index:1;padding-block:clamp(2.6rem,4.5vw,3.8rem) calc(max(11.5vw,6.8rem) + 2.2rem)}
+.band{position:relative;overflow:clip visible;background:radial-gradient(48rem 26rem at 82% 30%,#4a2a8c 0,#2b1a5e 42%,transparent 75%)}
+.band .wrap{padding-block:clamp(2.6rem,4.5vw,3.8rem) clamp(8rem,13vw,11rem)}
 .band h1{font-size:clamp(2.5rem,5.6vw,4.2rem);letter-spacing:-.015em;max-width:16ch}
 .band .date{color:var(--muted);margin-top:.9rem}
 .band .lead{margin-top:1rem;font-size:1.2rem;max-width:34rem}
-.ribbon{position:absolute;right:-1vw;bottom:.6rem;width:max(102vw,60rem);max-width:none}
 
 /* Privacy and terms */
 .cols{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);padding-block:3rem 5.5rem;align-items:start}
 .toc{position:sticky;top:6rem;max-height:calc(100vh - 7rem);overflow-y:auto}
-.toc summary{font-weight:700;color:var(--cream);margin-bottom:.7rem;cursor:pointer;list-style:none}
+.toc summary{font-weight:700;color:var(--cream);margin-bottom:.7rem;cursor:var(--tap,pointer);list-style:none}
 .toc summary::-webkit-details-marker{display:none}
 .toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
 .toc a{display:block;padding:.36rem 0 .36rem 1.1rem;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;line-height:1.35;font-size:1rem}
@@ -166,7 +192,7 @@ footer li a:hover{color:var(--gold)}
 .prose strong{color:var(--cream)}
 .prose ul,.ways ul,.ways ol{margin:.7rem 0;padding-left:1.25rem}
 .prose li,.ways li{margin:.45rem 0}.prose li::marker,.ways li::marker{color:var(--gold);font-weight:700}
-.short,.panel{background:linear-gradient(160deg,#2b1a5e,var(--indigo) 60%);border-radius:20px;padding:clamp(1.5rem,3vw,2.1rem)}
+.short,.panel{background:linear-gradient(160deg,#2b1a5e,var(--indigo) 60%);border-radius:20px;padding:clamp(1.5rem,3vw,2.1rem);border:1px solid rgb(236 198 131/.5);outline:1px solid rgb(236 198 131/.16);outline-offset:-9px;box-shadow:0 1rem 3rem rgb(5 3 18/.4)}
 .prose .short h2{font-size:1.5rem;margin-bottom:.8rem}
 .prose .short ul{list-style:none;padding:0;margin:0}
 .short li{position:relative;padding-left:1.8rem}
@@ -182,7 +208,7 @@ th{color:var(--cream)}
 .help h2,.ways h2{font-size:1.75rem;letter-spacing:0}
 .qa{border-bottom:1px solid #2a1f5c}
 .help>section>h2{margin-bottom:.7rem}
-.qa summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;cursor:pointer;list-style:none}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;cursor:var(--tap,pointer);list-style:none}
 .qa summary::-webkit-details-marker{display:none}
 .qa h3{font:700 1.12rem/1.4 var(--sans)}
 .qa summary:hover h3{color:var(--gold)}
@@ -197,17 +223,29 @@ th{color:var(--cream)}
 .care p{color:var(--muted);font-size:1rem}
 
 /* Team: small tarot cards that open a bio */
-.group{padding-top:3.5rem}
-.group+p{margin-top:.5rem}
-.team{list-style:none;margin:0;padding:2rem 0 1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:2.5rem clamp(1.2rem,3vw,2.4rem)}
-.team:last-child{padding-bottom:5.5rem}
-.tile{display:block;width:100%;max-width:14rem;padding:0;border:0;background:none;color:var(--body);font:400 1rem/1.4 var(--sans);text-align:center;cursor:pointer;border-radius:16px}
-.portrait{display:block;padding:.45rem;border-radius:16px;border:2px solid var(--gold);background:linear-gradient(160deg,#6b42b8,#1c1147);transition:transform .3s,box-shadow .3s}
-.portrait img{width:100%;border-radius:10px}
-.tile:hover .portrait{transform:translateY(-8px) rotate(-2deg);box-shadow:0 1.2rem 2.6rem rgb(90 52 159/.6)}
-.tile .name{display:block;font:400 1.3rem/1.3 var(--serif);color:var(--cream);margin-top:1.1rem}
+.crew .wrap{padding-bottom:clamp(12rem,18vw,15rem);pointer-events:none}
+.crew .taro{width:clamp(15rem,23vw,19rem);bottom:clamp(1.4rem,3vw,3.4rem);right:max(5vw,50vw - 33rem)}
+.crowd{position:relative;padding-bottom:5.5rem}
+.crowd .sky b:nth-child(1){left:14%;top:9%}
+.crowd .wrap{position:relative}
+.group{padding-top:4rem;text-align:center}
+.group span{display:inline-flex;align-items:center;gap:1.1rem}
+.group span::before,.group span::after{content:"";width:clamp(1.6rem,8vw,6rem);height:15px;background:linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+.group span::after{scale:-1 1}
+.group+p{margin:.6rem auto 0;text-align:center}
+.team{list-style:none;margin:0;padding:2.6rem 0 1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:2.8rem clamp(1.6rem,4vw,3.4rem)}
+.team li{width:15rem}
+.tile{display:block;width:100%;padding:0;border:0;border-radius:20px;background:none;color:var(--body);font:400 1rem/1.4 var(--sans);text-align:center;cursor:var(--tap,pointer)}
+/* Gold foil edge, violet mat, and a fine gold line around the photo */
+.portrait{position:relative;display:block;overflow:hidden;padding:.8rem;border:2px solid transparent;border-radius:20px;background:linear-gradient(160deg,#7a4acc,#2b1a5e 55%,#1c1147) padding-box,linear-gradient(135deg,#fff0cf,var(--gold) 28%,var(--gold-deep) 50%,#fff0cf 68%,var(--gold)) border-box;box-shadow:0 1rem 2.4rem rgb(5 3 18/.6),0 0 2.6rem rgb(150 98 220/.3);transition:transform .35s,box-shadow .35s}
+.portrait img{width:100%;border-radius:12px;box-shadow:0 0 0 1px rgb(245 220 168/.75)}
+.portrait::before{content:"";position:absolute;inset:.8rem;z-index:1;border-radius:12px;background:linear-gradient(transparent 80%,rgb(43 20 94/.28))}
+.portrait::after{content:"";position:absolute;z-index:2;inset:-20% -60%;background:linear-gradient(115deg,transparent 42%,rgb(255 240 207/.38) 50%,transparent 58%);transform:translateX(-70%)}
+.team li>.tile:hover .portrait,.team li>.tile:focus-visible .portrait{transform:translateY(-10px);box-shadow:0 1.5rem 2.8rem rgb(5 3 18/.6),0 0 3.4rem rgb(236 198 131/.45)}
+.tile:hover .portrait::after,.tile:focus-visible .portrait::after{transform:translateX(70%);transition:transform .9s ease-out}
+.tile .name{display:block;font:400 1.3rem/1.3 var(--serif);color:var(--cream);margin-top:1.2rem}
 .role{color:var(--gold);font-weight:600}
-.tile .role{display:block;margin-top:.3rem}
+.tile .role{display:block;margin-top:.4rem;font-size:.96rem}
 .bio{position:fixed;inset:0;margin:auto;width:min(46rem,100vw - 2rem);height:fit-content;max-height:calc(100dvh - 2rem);overflow-y:auto;padding:clamp(1.4rem,4vw,2.4rem);border:2px solid var(--gold);border-radius:22px;background:linear-gradient(160deg,#2b1a5e,#1c1147 60%);color:var(--body)}
 .bio:popover-open{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1.8rem;align-items:start}
 .bio::backdrop{background:rgb(8 5 24/.78)}
@@ -216,7 +254,7 @@ th{color:var(--cream)}
 .bio .role{margin:.3rem 0 .9rem}
 .bio .links{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin-top:1.1rem}
 .bio .links a{padding:.35rem 0;overflow-wrap:anywhere}
-.close{position:absolute;top:.8rem;right:.8rem;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:#120d2c;color:var(--cream);font:400 1.6rem/1 var(--sans);cursor:pointer}
+.close{position:absolute;top:.8rem;right:.8rem;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:#120d2c;color:var(--cream);font:400 1.6rem/1 var(--sans);cursor:var(--tap,pointer)}
 .close:hover{color:var(--gold)}
 
 /* Delete account */
@@ -230,8 +268,8 @@ th{color:var(--cream)}
 @media (max-width:820px){
   .hero .wrap{grid-template-columns:1fr;align-items:start;text-align:center;min-height:0;padding-block:2.8rem 25rem}
   .hero .lead{margin-inline:auto}.cta{flex-direction:column}.soon{border:0;padding:0;text-align:center}
-  .taro{width:17.5rem;right:50%;transform:translateX(50%);bottom:3.2rem}
-  .tail{width:78rem;right:-1.5rem;bottom:.6rem}
+  .taro{--mid:50%;width:17.5rem;right:50%;bottom:3.2rem}
+  .hero,.crew{--at:50%}.hero{--foot:3.2rem}.crew{--foot:2rem}
   .row,.meet .wrap{grid-template-columns:1fr}
   .row .phone,.row:nth-of-type(even) .phone{order:2}
   .meet img{width:min(21rem,82vw);margin-inline:auto}
@@ -241,17 +279,24 @@ th{color:var(--cream)}
   .toc summary{margin:0;padding:.95rem 0;display:flex;justify-content:space-between}
   .toc summary::after{content:"✦";color:var(--gold)}
   .toc ol{margin-bottom:1rem}
-  .ribbon{width:56rem}
   .foot{display:grid}
+  .crew .wrap{padding-bottom:18rem}.crew .taro{width:11.5rem;right:50%;bottom:2rem}
 }
 @media (max-width:480px){
-  .team{grid-template-columns:1fr 1fr;gap:2rem 1rem}
-  .tile .name{font-size:1.12rem}.tile .role{font-size:.94rem}
+  .team{gap:2.2rem 1.2rem}.team li{width:calc(50% - .6rem)}
+  .portrait{padding:.55rem}.portrait::before{inset:.55rem}.tile .name{font-size:1.06rem}.tile .role{font-size:.9rem}
   .bio:popover-open{grid-template-columns:minmax(0,1fr);gap:1.1rem}.bio img{width:7rem;grid-area:1/1}.bio h2{padding:0}.close{position:sticky;top:0;right:auto;grid-area:1/1;justify-self:end;z-index:1}
   .brand span{font-size:1.2rem}
   .sum div{grid-template-columns:5.8rem 1fr}.sum dt{font-size:1.9rem}
 }
 @media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .row>div,.sum,.meet img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+    @keyframes rise{from{opacity:.15;translate:0 3rem}}
+    /* Pictures stay solid, so the stars behind them never show through */
+    .row>.phone,.meet img{animation-name:lift}
+    @keyframes lift{from{translate:0 3rem}}
+  }
   .bio:popover-open{animation:reveal .3s ease-out}
   @keyframes reveal{from{opacity:0;transform:translateY(14px) scale(.96)}}
   .taro{animation:breathe 6s ease-in-out infinite}
@@ -263,4 +308,16 @@ th{color:var(--cream)}
   @keyframes glint{50%{transform:scale(.35) rotate(45deg);opacity:.25}}
   .taro:hover .cat{rotate:-2deg}.cat{transition:rotate .4s}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip,.card,.portrait{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip,.card,.portrait{transition:none}.portrait::after{display:none}}
+
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Moving between pages: a quick, light fade under a header that stays put. */
+@media (prefers-reduced-motion:no-preference){
+  .top{view-transition-name:top}
+  ::view-transition{pointer-events:none}
+  ::view-transition-old(root){animation:none}
+  ::view-transition-new(root){mix-blend-mode:normal;animation:appear .2s ease-out both}
+  ::view-transition-group(top),::view-transition-old(top),::view-transition-new(top){animation-duration:.2s}
+  @keyframes appear{from{opacity:0}}
+}
