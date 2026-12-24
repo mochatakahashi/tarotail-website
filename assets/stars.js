@@ -40,7 +40,8 @@ function home(w) {
     points.push([w * 0.78, start + 14, 1], [R, one('.draw h2').top - 6, 0.8], [R, deck.top + 10, 1.1], [L, deck.bottom - 10, 1]);
     phones.forEach((phone, i) => {
       const [from, to] = i % 2 ? [R, L] : [L, R];
-      points.push([from, words[i].top - 14, 0.9], [from, words[i].bottom + 14, 0.8], [from, phone.top + phone.high * 0.24, 1.1], [to, phone.top + phone.high * 0.58, 1.2], [to, phone.bottom + 12, 0.8]);
+      const near = (x) => (x === L ? phone.left / 2 : (phone.right + w) / 2);
+      points.push([from, words[i].top - 14, 0.9], [from, words[i].bottom + 14, 0.8], [near(from), phone.top + phone.high * 0.24, 1.1], [near(to), phone.top + phone.high * 0.58, 1.2]);
     });
     points.push([R, art.top + art.high * 0.3, 1], [L, art.bottom - 20, 1.1], [L, say.bottom + 16, 0.9]);
   } else {
@@ -61,22 +62,65 @@ function home(w) {
 }
 
 function team(w) {
-  const narrow = w <= 820;
-  const points = [];
+  const places = all('.team li');
   const rows = [];
-  for (const card of all('.portrait')) {
+  all('.portrait').forEach((card, i) => {
+    card.low = places[i].bottom;
     const row = rows.find((other) => Math.abs(other[0].y - card.y) < 40);
     if (row) row.push(card); else rows.push([card]);
-  }
+  });
+  const room = Math.min(...rows.map((row) => row[0].left));
+  if (room < 75 && rows.every((row) => row.length < 3)) return { points: phone(w, rows), eyes: [] };
+  const points = [];
   rows.forEach((row, i) => {
-    const far = narrow ? 11 : 58;
-    const first = [narrow ? far : row[0].left - far, row[0].top + row[0].high * 0.1, 1.2];
-    const end = [narrow ? w - far : row[row.length - 1].right + far, row[0].bottom - row[0].high * 0.12, 1.2];
-    const between = row.slice(1).map((card, n) => [(row[n].right + card.left) / 2, card.top + card.high * (n % 2 ? 0.7 : 0.34), 0.8]);
+    const { top, bottom, high, left, low } = row[0];
+    const card = row[row.length - 1];
+    const between = row.slice(1).map((next, n) => [(row[n].right + next.left) / 2, top + high * (n % 2 ? 0.7 : 0.34), 0.8]);
+    if (left < 75 && w < 1024) {
+      // A tablet: no room beside the cards: start above the first, turn behind the last, and leave through the gap before it.
+      const [gap] = between[between.length - 1];
+      points.push([w * 0.07, top - 30, 1], ...between, [card.x, top + high * 0.72, 0.6], [gap, bottom + 8, 0.7], [gap + 6, low + 16, 1]);
+      return;
+    }
+    const first = [left - 58, top + high * 0.1, 1.2];
+    const end = [card.right + 58, bottom - high * 0.12, 1.2];
     if (i % 2) points.push([end[0], first[1], 1.2], ...between.reverse(), [first[0], end[1], 1.2]);
     else points.push(first, ...between, end);
   });
   return { points, eyes: [] };
+}
+
+/** On a phone two cards fill the screen, so the line zigzags down behind them and shows in the gaps, clear of the names. */
+function phone(w, rows) {
+  const points = [];
+  const groups = all('.group span');
+  const mid = w / 2;
+  groups.forEach((group, g) => {
+    const mine = rows.filter(([card]) => card.top > group.top && !(groups[g + 1]?.top < card.top));
+    if (!mine.length) return;
+    // In from the left, beside the heading.
+    if (g) points.push([w * 0.05, group.top - 8, 0.9], [w * 0.085, mine[0][0].top - 32, 0.8]);
+    else points.push([w * 0.065, group.bottom - 8, 1]);
+    mine.forEach((row, n) => {
+      const [{ top, bottom, high, x, y, right, low }, other] = row;
+      const done = n === mine.length - 1;
+      if (!other) {
+        // A card on its own leaves room beside it.
+        points.push([(right + w) / 2, y, 1.2], [w * 0.8, low + 12, 0.8]);
+      } else if (n % 2) {
+        // Turns behind the left card, then back to the middle.
+        points.push([x, top + high * 0.8, 0.6], [mid, bottom - high * 0.06, 0.65], [mid + 6, low + 16, 0.9]);
+      } else {
+        // Straight on to the right card, where it turns.
+        const turn = [other.x + high * 0.12, top + high * 0.86, 0.6];
+        const [x0, y0] = points[points.length - 1];
+        if (x0 < mid - 20) points.push([mid, y0 + ((turn[1] - y0) * (mid - x0)) / (turn[0] - x0), 0.65]);
+        points.push(turn, [mid, bottom + 9, 0.65]);
+        if (done) points.push(g === groups.length - 1 ? [mid - 5, low + 34, 1.2] : [mid - 5, low + 16, 0.9]);
+      }
+    });
+  });
+  return points;
 }
 
 const draw = (tag, parent, set = {}) => {
@@ -108,8 +152,11 @@ function star(parent, [x, y, size]) {
 function build() {
   const w = main.clientWidth;
   const plan = main.querySelector('.deck') ? home(w) : team(w);
-  // Never closer to the side of the page than a star's width.
-  points = plan.points.map(([x, y, size]) => [clamp(x, 10, w - 10), y, size]);
+  // Near the side of the page a star is smaller, so none is cut off.
+  points = plan.points.map(([wide, y, size]) => {
+    const x = clamp(wide, 10, w - 10);
+    return [x, y, Math.min(size, (Math.min(x, w - x) - 2) / 14)];
+  });
   pace();
   svg.replaceChildren();
   svg.setAttribute('width', w);
